@@ -1,0 +1,2396 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ========================================================================
+       SEO, CANONICAL, OPEN GRAPH & PERSON JSON-LD SCHEMA
+       ======================================================================== -->
+  <title>Muhammed Sabith — Freelance Web Developer &amp; Interactive UI Designer | saaavibes.online</title>
+  <meta name="claude:search" content="Dark-theme portfolio website of a freelance web developer and UI designer. Visitors browse featured projects, filter skills, submit a project enquiry and track its status with a reference number. Animated glassmorphism look with aurora glow, similar to a developer portfolio or agency landing page." />
+  <meta name="description" content="Muhammed Sabith is a Freelance Web Developer &amp; Interactive UI Designer from Kerala, India crafting ultra-fast, animated, high-conversion websites and web applications." />
+  <meta name="keywords" content="Muhammed Sabith, Freelance Web Developer Kerala, Interactive UI Designer, saaavibes.online, React, Tailwind CSS, Web Applications" />
+  <meta name="author" content="Muhammed Sabith" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://saaavibes.online/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saaavibes.online/" />
+  <meta property="og:title" content="Muhammed Sabith — Freelance Web Developer &amp; Interactive UI Designer" />
+  <meta property="og:description" content="Crafting ultra-fast, animated, high-conversion websites and web apps from Kerala, India. Submit your enquiry and track live progress." />
+  <meta property="og:site_name" content="saaavibes.online" />
+
+  <!-- Twitter / X -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@saaabiith" />
+  <meta name="twitter:title" content="Muhammed Sabith — Freelance Web Developer &amp; UI Designer" />
+  <meta name="twitter:description" content="Freelance Web Developer &amp; Interactive UI Designer from Kerala, India. Visit saaavibes.online." />
+
+  <!-- Person JSON-LD Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Muhammed Sabith",
+    "alternateName": "saaavibes",
+    "url": "https://saaavibes.online/",
+    "jobTitle": "Freelance Web Developer & Interactive UI Designer",
+    "description": "Freelance Web Developer & Interactive UI Designer from Kerala, India specializing in high-conversion websites, web applications, and interactive UI design.",
+    "address": {
+      "@type": "PostalAddress",
+      "addressRegion": "Kerala",
+      "addressCountry": "IN"
+    },
+    "email": "mailto:saaabi1th@outlook.com",
+    "sameAs": [
+      "https://instagram.com/saabiith.h",
+      "https://x.com/saaabiith"
+    ]
+  }
+  </script>
+
+  <!-- Fonts: Space Grotesk, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ['Space Grotesk', 'sans-serif'],
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: '#050508',
+            surface: '#0B0B12',
+            indigoGlow: '#6366f1',
+            emeraldGlow: '#10b981',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ========================================================================
+       DARK LUXURY DESIGN TOKENS & BUTTER-SMOOTH 60FPS ANIMATIONS
+       ======================================================================== */
+    :root {
+      --bg-obsidian: #050508;
+      --border-glass: rgba(255, 255, 255, 0.08);
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg-obsidian);
+      color: #F3F4F6;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::selection {
+      background: rgba(99, 102, 241, 0.35);
+      color: #ffffff;
+    }
+
+    /* Ambient Aurora Orbs */
+    .aurora-orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.16;
+      pointer-events: none;
+      z-index: 0;
+      will-change: transform;
+    }
+    .aurora-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, #6366f1 0%, transparent 70%);
+      top: -150px; left: -120px;
+      animation: floatOrb1 18s ease-in-out infinite alternate;
+    }
+    .aurora-2 {
+      width: 460px; height: 460px;
+      background: radial-gradient(circle, #10b981 0%, transparent 70%);
+      bottom: -140px; right: -120px;
+      animation: floatOrb2 22s ease-in-out infinite alternate;
+    }
+    @keyframes floatOrb1 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(70px, 50px) scale(1.12); }
+    }
+    @keyframes floatOrb2 {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-60px, -60px) scale(1.1); }
+    }
+
+    /* Subtle Dot Grid */
+    .dot-grid {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      opacity: 0.03;
+      background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.6px, transparent 0.6px);
+      background-size: 26px 26px;
+    }
+
+    /* Glass Panels */
+    .glass-panel {
+      background: rgba(11, 11, 18, 0.72);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-glass);
+    }
+
+    /* Kinetic Gradient Text */
+    .text-shimmer {
+      background: linear-gradient(110deg, #ffffff 12%, #818cf8 40%, #34d399 68%, #ffffff 92%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: shimmerText 6s linear infinite;
+    }
+    @keyframes shimmerText {
+      0% { background-position: 0% center; }
+      100% { background-position: 220% center; }
+    }
+
+    /* Staggered Hero Reveal */
+    .hero-stagger {
+      opacity: 0;
+      transform: translateY(20px);
+      animation: heroReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.18s; }
+    .delay-3 { animation-delay: 0.28s; }
+    .delay-4 { animation-delay: 0.38s; }
+    @keyframes heroReveal {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Spotlight Hover Cards (Desktop pointer:fine only for lag-free mobile) */
+    .spotlight-card {
+      position: relative;
+      background: rgba(12, 12, 20, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    @media (pointer: fine) {
+      .spotlight-card::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          380px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+          rgba(99, 102, 241, 0.16),
+          transparent 60%
+        );
+        opacity: 0;
+        transition: opacity 0.3s ease;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .spotlight-card:hover::before { opacity: 1; }
+      .spotlight-card:hover { border-color: rgba(129, 140, 248, 0.35); }
+    }
+
+    /* Status Pulse */
+    .status-pulse {
+      box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+      animation: statusPulse 2s infinite;
+    }
+    @keyframes statusPulse {
+      0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    /* Modal / Ticket Fade Scale */
+    .fade-scale-in {
+      animation: fadeScaleIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes fadeScaleIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    /* Custom Select Arrow */
+    select {
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%239CA3AF'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      background-size: 1rem;
+    }
+
+    /* Smooth Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #050508; }
+    ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.14); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(99, 102, 241, 0.5); }
+
+    /* ========================================================================
+       PREMIUM MOTION LAYER (additive: no content or logic changed)
+       ======================================================================== */
+    @property --ang { syntax: '<angle>'; initial-value: 0deg; inherits: false; }
+    @keyframes spinAng { to { --ang: 360deg; } }
+    @keyframes shineSweep { 0%, 55% { left: -120%; } 100% { left: 160%; } }
+    @keyframes floatY { 0% { transform: translateY(0); } 100% { transform: translateY(-10px); } }
+    @keyframes mockFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-5px); } }
+    @keyframes barLoop { 0% { transform: scaleX(.15); } 70%, 100% { transform: scaleX(1); } }
+    @keyframes tilePulse { 0%, 100% { opacity: .75; } 50% { opacity: 1; } }
+    @keyframes codeLine { from { opacity: 0; transform: translateX(-12px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes caretBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes popIn { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+    @keyframes toastIn { from { opacity: 0; transform: translateY(16px) scale(.96); } }
+    @keyframes fadeBackdrop { from { opacity: 0; } }
+    @keyframes headingLine { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+    /* Scroll progress bar */
+    #scroll-progress {
+      position: fixed; top: 0; left: 0; height: 3px; width: 100%;
+      transform-origin: left; transform: scaleX(0);
+      background: linear-gradient(90deg, #6366f1, #34d399);
+      z-index: 200; pointer-events: none;
+      box-shadow: 0 0 12px rgba(99, 102, 241, .7);
+    }
+
+    /* Cursor glow (desktop only) */
+    #cursor-glow {
+      position: fixed; top: 0; left: 0; width: 520px; height: 520px;
+      margin: -260px 0 0 -260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(99,102,241,.13), rgba(16,185,129,.05) 45%, transparent 70%);
+      pointer-events: none; z-index: 2; opacity: 0; transition: opacity .4s ease;
+      will-change: transform;
+    }
+
+    /* Richer scroll reveal */
+    .reveal { transform: translateY(34px) scale(.985); transition-delay: var(--d, 0s); }
+    .reveal.visible { transform: translateY(0) scale(1); }
+    .project-card.reveal {
+      transition: opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1), border-color .25s ease;
+      transition-delay: var(--d, 0s), var(--d, 0s), 0s;
+    }
+    .project-card.visible { animation: popIn .55s cubic-bezier(.16,1,.3,1); }
+    .stack-item { transition: transform .3s cubic-bezier(.16,1,.3,1), border-color .3s ease, background .3s ease, box-shadow .3s ease; }
+    .stack-item:not(.hidden) { animation: popIn .45s cubic-bezier(.16,1,.3,1) both; }
+    .stack-item:hover {
+      transform: translateY(-5px) scale(1.04);
+      border-color: rgba(52, 211, 153, .45);
+      background: rgba(99, 102, 241, .1);
+      box-shadow: 0 14px 30px -12px rgba(99, 102, 241, .55);
+    }
+
+    /* 3D tilt on project cards */
+    .project-card.tilt-on {
+      transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0px));
+      transition: transform .18s ease-out, border-color .25s ease, opacity .6s ease;
+      transition-delay: 0s;
+      will-change: transform;
+    }
+    .project-card .h-48 { transition: transform .6s cubic-bezier(.16,1,.3,1); }
+    .project-card:hover .h-48 { transform: scale(1.025); }
+
+    /* Rotating gradient border */
+    .glow-border { position: relative; }
+    .glow-border::after {
+      content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px;
+      background: conic-gradient(from var(--ang), transparent 0 68%, #6366f1 80%, #34d399 92%, transparent 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+      animation: spinAng 7s linear infinite; pointer-events: none; z-index: 3;
+    }
+
+    /* Floating hero card */
+    .float-card { animation: floatY 5s ease-in-out infinite alternate; will-change: transform; }
+
+    /* Typed code lines */
+    .code-line { opacity: 0; animation: codeLine .5s cubic-bezier(.16,1,.3,1) forwards; }
+    .code-caret {
+      display: inline-block; width: 7px; height: 1em; margin-left: 3px;
+      vertical-align: -2px; background: #34d399; animation: caretBlink 1s steps(1) infinite;
+    }
+
+    /* Button shine + ripple */
+    .btn-shine { position: relative; overflow: hidden; }
+    .btn-shine::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 55%; height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255,255,255,.55), transparent);
+      transform: skewX(-20deg); animation: shineSweep 4.2s ease-in-out infinite; pointer-events: none;
+    }
+    .ripple-dot {
+      position: absolute; border-radius: 50%; background: rgba(255,255,255,.4);
+      transform: scale(0); animation: rippleOut .65s ease-out forwards; pointer-events: none;
+    }
+    @keyframes rippleOut { to { transform: scale(3.2); opacity: 0; } }
+    .magnetic { transition: translate .25s cubic-bezier(.16,1,.3,1), background-color .3s, border-color .3s, opacity .3s; }
+
+    /* Navbar polish */
+    header nav { transition: box-shadow .4s ease, border-color .4s ease, background .4s ease, transform .4s ease; }
+    header.scrolled nav { border-color: rgba(129, 140, 248, .28); background: rgba(8, 8, 14, .9); }
+    .nav-link { position: relative; padding-block: 4px; }
+    .nav-link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px;
+      background: linear-gradient(90deg, #6366f1, #34d399);
+      transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.16,1,.3,1);
+    }
+    .nav-link:hover::after, .nav-link.nav-active::after { transform: scaleX(1); }
+    .nav-link.nav-active { color: #fff; }
+
+    /* Section heading underline that draws in */
+    .heading-line {
+      display: block; height: 3px; width: 72px; margin-top: 14px; border-radius: 3px;
+      background: linear-gradient(90deg, #6366f1, #34d399);
+      transform: scaleX(0); transform-origin: left;
+    }
+    .reveal.visible .heading-line { animation: headingLine .9s .25s cubic-bezier(.16,1,.3,1) forwards; }
+    .text-center .heading-line { margin-inline: auto; }
+
+    /* Floating mock visuals inside project cards */
+    .mock-float { animation: mockFloat 3.4s ease-in-out infinite alternate; }
+    .bar-loop { transform-origin: left; animation: barLoop 2.6s cubic-bezier(.4,0,.2,1) infinite; }
+    .tile-pulse { animation: tilePulse 2.6s ease-in-out infinite; }
+
+    /* Modal + toast entrances */
+    #project-modal.flex { animation: fadeBackdrop .28s ease; }
+    #toast.flex { animation: toastIn .45s cubic-bezier(.16,1,.3,1); }
+
+    /* Focus visibility */
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid #818cf8; outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+      .reveal, .hero-stagger, .code-line { opacity: 1 !important; transform: none !important; }
+      #cursor-glow { display: none; }
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-gray-100 antialiased relative">
+
+  <!-- Ambient Background Layers -->
+  <div class="aurora-orb aurora-1"></div>
+  <div class="aurora-orb aurora-2"></div>
+  <div class="dot-grid"></div>
+
+  <!-- Custom Toast Notification (No alert() or confirm()) -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[150] hidden items-center gap-3 px-5 py-3.5 rounded-2xl glass-panel border border-emerald-400/35 shadow-2xl shadow-emerald-500/15 text-sm font-medium text-emerald-300 max-w-sm">
+    <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 status-pulse shrink-0"></span>
+    <span id="toast-message">Done!</span>
+  </div>
+
+  <!-- ========================================================================
+       1. FLOATING GLASS NAVBAR (ZERO VISIBLE ADMIN BUTTONS)
+       ======================================================================== -->
+  <header class="fixed top-4 left-0 right-0 z-50 px-4 sm:px-6">
+    <nav class="max-w-6xl mx-auto glass-panel rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between shadow-2xl shadow-black/50">
+      <!-- Brand Logo (Secret 5-tap trigger within 2.5s) -->
+      <a id="brand-logo" href="#top" class="flex items-center gap-3 select-none">
+        <span class="font-display font-bold text-xl tracking-tight text-white">
+          saaavibes<span class="text-emerald-400">.</span>
+        </span>
+        <span class="hidden xl:inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-[11px] font-mono text-emerald-300">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-pulse"></span>
+          Available
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <div class="hidden lg:flex items-center gap-7 text-sm font-medium text-gray-300">
+        <a href="#work" class="hover:text-white transition-colors">Work</a>
+        <a href="#skills" class="hover:text-white transition-colors">Skills</a>
+        <a href="#about" class="hover:text-white transition-colors">About</a>
+        <a href="#enquiry-hub" onclick="switchHubTab('new')" class="hover:text-white transition-colors">Enquire</a>
+      </div>
+
+      <!-- Right Action Buttons -->
+      <div class="flex items-center gap-2.5">
+        <button onclick="openTrackerFromNav()" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 rounded-full bg-indigo-500/15 border border-indigo-400/35 text-indigo-200 hover:bg-indigo-500/25 hover:text-white text-xs sm:text-sm font-mono transition">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span>Track Status</span>
+        </button>
+
+        <a href="#enquiry-hub" onclick="switchHubTab('new')" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian font-semibold text-sm shadow-lg shadow-indigo-500/20 hover:opacity-95 transition">
+          <span>Start Project</span>
+        </a>
+
+        <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2.5 rounded-xl bg-white/5 border border-white/10 text-gray-200 hover:bg-white/10 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 glass-panel rounded-2xl p-4 flex-col gap-2 text-sm font-medium text-gray-200 shadow-2xl">
+      <a href="#work" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 transition">Work</a>
+      <a href="#skills" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 transition">Skills</a>
+      <a href="#about" class="mobile-link py-2.5 px-3 rounded-xl hover:bg-white/5 transition">About</a>
+      <button onclick="openTrackerFromNav()" class="mobile-link text-left py-2.5 px-3 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 font-mono">Track Status</button>
+      <a href="#enquiry-hub" onclick="switchHubTab('new')" class="mobile-link mt-1 text-center py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian font-semibold">Start a Project</a>
+    </div>
+  </header>
+
+  <!-- ========================================================================
+       2. HERO SECTION + LIGHTWEIGHT INTERACTIVE CANVAS
+       ======================================================================== -->
+  <section id="top" class="relative min-h-screen flex items-center pt-28 pb-16 px-4 sm:px-6 overflow-hidden">
+    <canvas id="hero-canvas" class="absolute inset-0 w-full h-full pointer-events-none z-[1]"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <!-- Left: Hero Copy -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="hero-stagger delay-1 inline-flex flex-wrap items-center gap-2.5 px-3.5 py-2 rounded-full glass-panel border border-white/10 text-xs font-mono text-gray-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+          <span class="tracking-wider text-gray-200">KERALA, INDIA • FREELANCE WEB DEVELOPER</span>
+          <span class="text-white/25">|</span>
+          <span id="ist-clock" class="text-emerald-300 font-semibold">IST --:--:--</span>
+        </div>
+
+        <h1 class="hero-stagger delay-2 font-display font-bold text-4xl sm:text-6xl lg:text-[4.2rem] leading-[1.05] tracking-tight text-white">
+          Crafting <br />
+          <span class="text-shimmer">Interactive</span> <br />
+          Web Experiences.
+        </h1>
+
+        <p class="hero-stagger delay-3 text-base sm:text-lg text-gray-400 leading-relaxed max-w-xl">
+          I'm <strong class="text-white font-semibold">Muhammed Sabith</strong>, a Freelance Web Developer &amp; Interactive UI Designer from Kerala, India. I design and build fast, animated, SEO-ready websites with real-time project tracking from enquiry to launch.
+        </p>
+
+        <div class="hero-stagger delay-4 flex flex-wrap items-center gap-4 pt-2">
+          <a href="#enquiry-hub" onclick="switchHubTab('new')" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl bg-white text-obsidian font-semibold text-sm sm:text-base shadow-xl shadow-white/10 hover:bg-emerald-300 transition">
+            <span>Start a Project</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+          <button onclick="openTrackerFromNav()" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-2xl glass-panel border border-indigo-400/30 text-white font-semibold text-sm sm:text-base hover:border-emerald-400/50 hover:bg-white/5 transition">
+            <span>Track Status</span>
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Right: Clean Glass Profile Card -->
+      <div class="lg:col-span-5 hero-stagger delay-3">
+        <div class="glass-panel rounded-3xl p-6 border border-white/10 shadow-2xl shadow-indigo-500/10 relative overflow-hidden">
+          <div class="flex items-center justify-between pb-4 border-b border-white/10">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-400/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-400/80"></span>
+            </div>
+            <span class="font-mono text-[11px] text-gray-400">saaavibes.online</span>
+          </div>
+
+          <div class="py-5 font-mono text-xs sm:text-[13px] leading-relaxed text-gray-300 space-y-1.5">
+            <div><span class="text-indigo-400">const</span> <span class="text-emerald-300">creator</span> = {</div>
+            <div class="pl-4">name: <span class="text-amber-300">'Muhammed Sabith'</span>,</div>
+            <div class="pl-4">role: <span class="text-amber-300">'Web Developer &amp; UI Designer'</span>,</div>
+            <div class="pl-4">location: <span class="text-amber-300">'Kerala, India'</span>,</div>
+            <div class="pl-4">replySLA: <span class="text-emerald-300">'Within 48 Hours'</span></div>
+            <div>};</div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/10">
+            <div class="rounded-2xl bg-white/[0.03] border border-white/5 p-3 text-center">
+              <div class="font-display font-bold text-2xl text-emerald-400">60<span class="text-xs">fps</span></div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mt-0.5">Smooth UI</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/5 p-3 text-center">
+              <div class="font-display font-bold text-2xl text-indigo-400">100</div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mt-0.5">SEO Ready</div>
+            </div>
+            <div class="rounded-2xl bg-white/[0.03] border border-white/5 p-3 text-center">
+              <div class="font-display font-bold text-2xl text-white">48<span class="text-xs text-emerald-400">h</span></div>
+              <div class="text-[10px] font-mono uppercase tracking-wider text-gray-400 mt-0.5">Reply SLA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       3. ABOUT & FILTERABLE SKILLS SECTION
+       ======================================================================== -->
+  <section id="about" class="relative z-10 py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="reveal mb-10 flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// 01. About &amp; Expertise</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">
+          Built for Speed, <span class="text-shimmer">Designed to Impress.</span>
+        </h2>
+      </div>
+      <p class="text-gray-400 max-w-md text-sm sm:text-base">
+        Modern frontend architecture paired with fluid motion design to help businesses and creators stand out online.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
+      <!-- Bio Card -->
+      <div class="reveal spotlight-card rounded-3xl p-7 md:col-span-7 flex flex-col justify-between">
+        <div class="relative z-10 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-300 font-mono text-xs">
+            Kerala, India • Remote Worldwide
+          </div>
+          <h3 class="font-display font-bold text-2xl text-white">
+            Turning bold ideas into responsive, high-conversion websites.
+          </h3>
+          <p class="text-gray-400 text-sm sm:text-base leading-relaxed">
+            Every project is engineered from the ground up for mobile responsiveness, crisp typography, smooth micro-interactions, and clean search engine visibility.
+          </p>
+        </div>
+        <div class="relative z-10 grid grid-cols-3 gap-4 mt-8 pt-6 border-t border-white/10">
+          <div>
+            <div class="font-display font-bold text-3xl text-white">100<span class="text-emerald-400">%</span></div>
+            <div class="text-xs font-mono text-gray-400 mt-1">Responsive</div>
+          </div>
+          <div>
+            <div class="font-display font-bold text-3xl text-white">48<span class="text-indigo-400">h</span></div>
+            <div class="text-xs font-mono text-gray-400 mt-1">Reply Guarantee</div>
+          </div>
+          <div>
+            <div class="font-display font-bold text-3xl text-white">Live</div>
+            <div class="text-xs font-mono text-gray-400 mt-1">Status Tracking</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Highlights Card -->
+      <div class="reveal spotlight-card rounded-3xl p-7 md:col-span-5 flex flex-col justify-between space-y-4">
+        <div class="relative z-10">
+          <span class="font-mono text-xs text-emerald-400 uppercase tracking-wider">Core Focus</span>
+          <h3 class="font-display font-bold text-xl text-white mt-1">What I Deliver</h3>
+        </div>
+        <div class="relative z-10 space-y-3">
+          <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
+            <h4 class="font-semibold text-sm text-white">Interactive UI &amp; Motion</h4>
+            <p class="text-xs text-gray-400 mt-0.5">60fps transitions, clean dark/light aesthetics, and intuitive mobile UX.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
+            <h4 class="font-semibold text-sm text-white">Full-Stack Web Apps</h4>
+            <p class="text-xs text-gray-400 mt-0.5">Real-time cloud databases, custom dashboards, and API integrations.</p>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-white/[0.03] border border-white/5">
+            <h4 class="font-semibold text-sm text-white">SEO &amp; Performance</h4>
+            <p class="text-xs text-gray-400 mt-0.5">Semantic HTML, JSON-LD schema, and lightning-fast page loads.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filterable Tech Stack -->
+      <div id="skills" class="reveal spotlight-card rounded-3xl p-7 md:col-span-12">
+        <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+          <div>
+            <span class="font-mono text-xs text-indigo-400 uppercase tracking-wider">Tech Stack</span>
+            <h3 class="font-display font-bold text-2xl text-white mt-1">Tools &amp; Technologies</h3>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-stack="all" class="stack-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono bg-white text-obsidian font-semibold transition">All</button>
+            <button data-stack="frontend" class="stack-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">Frontend</button>
+            <button data-stack="design" class="stack-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">UI &amp; Motion</button>
+            <button data-stack="cloud" class="stack-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">Cloud &amp; SEO</button>
+          </div>
+        </div>
+
+        <div class="relative z-10 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="frontend"><div class="font-semibold text-sm text-white">HTML5</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Semantic</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="frontend"><div class="font-semibold text-sm text-white">CSS3</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Grid / Flex</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="frontend"><div class="font-semibold text-sm text-white">JavaScript</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">ES6+</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="frontend"><div class="font-semibold text-sm text-white">React</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">SPA Apps</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="design"><div class="font-semibold text-sm text-white">Tailwind CSS</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Design UI</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="design"><div class="font-semibold text-sm text-white">GSAP</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Animations</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="design"><div class="font-semibold text-sm text-white">UI/UX</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Prototyping</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="design"><div class="font-semibold text-sm text-white">Figma</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">To Code</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="cloud"><div class="font-semibold text-sm text-white">Firebase</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Real-Time DB</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="cloud"><div class="font-semibold text-sm text-white">REST APIs</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Integration</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="cloud"><div class="font-semibold text-sm text-white">SEO Schema</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">JSON-LD</div></div>
+          <div class="stack-item p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-center" data-cat="cloud"><div class="font-semibold text-sm text-white">Git / Deploy</div><div class="text-[11px] font-mono text-gray-400 mt-0.5">Production</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       4. SELECTED WORK SHOWCASE + CASE STUDY MODAL
+       ======================================================================== -->
+  <section id="work" class="relative z-10 py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="reveal flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// 02. Selected Work</span>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">
+          Featured <span class="text-shimmer">Projects.</span>
+        </h2>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button data-filter="all" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono bg-white text-obsidian font-semibold transition">All</button>
+        <button data-filter="landing" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">Websites</button>
+        <button data-filter="webapp" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">Web Apps</button>
+        <button data-filter="ui" class="proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition">UI Systems</button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Project 1 -->
+      <article class="reveal project-card spotlight-card rounded-3xl p-5 flex flex-col justify-between group" data-category="landing">
+        <div>
+          <div class="relative h-48 rounded-2xl bg-gradient-to-br from-indigo-950 via-[#0B0B14] to-emerald-950 border border-white/10 overflow-hidden p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-mono text-emerald-300">SAAS LANDING</span>
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            </div>
+            <div class="space-y-2 my-auto">
+              <div class="w-2/3 h-3.5 rounded-full bg-gradient-to-r from-indigo-400 to-emerald-300"></div>
+              <div class="w-1/2 h-2.5 rounded-full bg-white/20"></div>
+            </div>
+            <div class="absolute bottom-4 right-4 px-3 py-1 rounded-xl glass-panel text-[11px] font-mono text-emerald-300">99 Lighthouse</div>
+          </div>
+          <div class="mt-5 space-y-2 relative z-10">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition">PulseFlow — SaaS Marketing Site</h3>
+            <p class="text-sm text-gray-400">High-conversion landing page with kinetic typography, interactive pricing, and crisp mobile UX.</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between relative z-10">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">React</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">Tailwind</span>
+          </div>
+          <button onclick="openProjectModal(0)" class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 hover:text-white transition">
+            <span>Preview Case Study</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Project 2 -->
+      <article class="reveal project-card spotlight-card rounded-3xl p-5 flex flex-col justify-between group" data-category="webapp">
+        <div>
+          <div class="relative h-48 rounded-2xl bg-gradient-to-br from-emerald-950 via-[#0B0B14] to-indigo-950 border border-white/10 overflow-hidden p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-mono text-indigo-300">WEB APP</span>
+              <span class="text-[10px] font-mono text-gray-400">REAL-TIME</span>
+            </div>
+            <div class="my-auto mx-auto w-4/5 rounded-xl bg-white/[0.06] border border-white/15 p-3.5 text-center">
+              <div class="text-[10px] font-mono text-emerald-300 uppercase">Live Sync Dashboard</div>
+              <div class="mt-2.5 h-1.5 w-full rounded-full bg-white/10 overflow-hidden">
+                <div class="h-full w-4/5 bg-gradient-to-r from-indigo-400 to-emerald-400"></div>
+              </div>
+            </div>
+          </div>
+          <div class="mt-5 space-y-2 relative z-10">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-indigo-300 transition">TrackDesk — Client Portal &amp; Tracker</h3>
+            <p class="text-sm text-gray-400">Real-time client enquiry management and live status tracking web app powered by cloud sync.</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between relative z-10">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">JavaScript</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">Firebase</span>
+          </div>
+          <button onclick="openProjectModal(1)" class="inline-flex items-center gap-1.5 text-xs font-mono text-indigo-300 hover:text-white transition">
+            <span>Preview Case Study</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Project 3 -->
+      <article class="reveal project-card spotlight-card rounded-3xl p-5 flex flex-col justify-between group" data-category="ui">
+        <div>
+          <div class="relative h-48 rounded-2xl bg-gradient-to-br from-slate-900 via-[#0B0B14] to-indigo-950 border border-white/10 overflow-hidden p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-mono text-indigo-300">UI SYSTEM</span>
+              <span class="text-[10px] font-mono text-gray-400">60 FPS</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2.5 my-auto">
+              <div class="h-16 rounded-xl bg-white/10 border border-white/10"></div>
+              <div class="h-16 rounded-xl bg-gradient-to-tr from-indigo-500/40 to-emerald-400/30 border border-indigo-400/30"></div>
+              <div class="h-16 rounded-xl bg-white/10 border border-white/10"></div>
+            </div>
+          </div>
+          <div class="mt-5 space-y-2 relative z-10">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-indigo-300 transition">Vortex Studio — Dark Luxury Portfolio</h3>
+            <p class="text-sm text-gray-400">Editorial dark-mode showcase featuring modular Bento grids and responsive fluid typography.</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between relative z-10">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">HTML5</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">UI/UX</span>
+          </div>
+          <button onclick="openProjectModal(2)" class="inline-flex items-center gap-1.5 text-xs font-mono text-indigo-300 hover:text-white transition">
+            <span>Preview Case Study</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </article>
+
+      <!-- Project 4 -->
+      <article class="reveal project-card spotlight-card rounded-3xl p-5 flex flex-col justify-between group" data-category="landing">
+        <div>
+          <div class="relative h-48 rounded-2xl bg-gradient-to-br from-emerald-950 via-[#0B0B14] to-slate-900 border border-white/10 overflow-hidden p-5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-full bg-white/10 text-[10px] font-mono text-emerald-300">BUSINESS SITE</span>
+              <span class="text-[10px] font-mono text-emerald-300">SEO 100</span>
+            </div>
+            <div class="space-y-2 my-auto">
+              <div class="w-3/4 h-3 rounded-full bg-white/80"></div>
+              <div class="w-1/2 h-2 rounded-full bg-white/25"></div>
+              <div class="w-24 h-6 rounded-lg bg-emerald-400/80 mt-2"></div>
+            </div>
+          </div>
+          <div class="mt-5 space-y-2 relative z-10">
+            <h3 class="font-display font-bold text-xl text-white group-hover:text-emerald-300 transition">AeroGear — Direct-to-Consumer Storefront</h3>
+            <p class="text-sm text-gray-400">Fast product showcase with variant switchers, smooth mobile navigation, and SEO schema.</p>
+          </div>
+        </div>
+        <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between relative z-10">
+          <div class="flex flex-wrap gap-1.5">
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">React</span>
+            <span class="px-2.5 py-1 rounded-lg bg-white/5 text-[11px] font-mono text-gray-300">SEO</span>
+          </div>
+          <button onclick="openProjectModal(3)" class="inline-flex items-center gap-1.5 text-xs font-mono text-emerald-300 hover:text-white transition">
+            <span>Preview Case Study</span>
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       5. LIVE ENQUIRY & REAL-TIME TRACKING HUB (100% FIRESTORE)
+       ======================================================================== -->
+  <section id="enquiry-hub" class="relative z-10 py-24 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
+      <span class="font-mono text-xs uppercase tracking-widest text-emerald-400">// 03. Client Portal</span>
+      <h2 class="font-display font-bold text-3xl sm:text-5xl text-white mt-2">
+        Enquiry &amp; <span class="text-shimmer">Live Tracking.</span>
+      </h2>
+      <p class="text-gray-400 text-sm sm:text-base mt-3">
+        Submit your project brief to receive an instant Reference Number and a guaranteed reply within 48 hours, or track your enquiry status in real time.
+      </p>
+    </div>
+
+    <div class="reveal glass-panel rounded-3xl p-5 sm:p-8 lg:p-10 border border-white/10 shadow-2xl shadow-indigo-500/10">
+      <!-- Tab Switcher -->
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-6 mb-8 border-b border-white/10">
+        <div class="inline-flex p-1.5 rounded-2xl bg-black/50 border border-white/10 w-full sm:w-auto">
+          <button id="tab-btn-new" onclick="switchHubTab('new')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-display font-semibold bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian transition shadow-lg">
+            New Enquiry
+          </button>
+          <button id="tab-btn-track" onclick="switchHubTab('track')" class="flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-display font-semibold text-gray-300 hover:text-white transition flex items-center justify-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Track Enquiry
+          </button>
+        </div>
+
+        <div id="cloud-status-pill" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 text-[11px] font-mono text-gray-400">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+          <span>Live Cloud Sync</span>
+        </div>
+      </div>
+
+      <!-- TAB 1: NEW ENQUIRY -->
+      <div id="panel-new" class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <!-- Left Info & Contacts (NO LinkedIn) -->
+        <div class="lg:col-span-4 flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-xs">
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              Guaranteed Reply Within 48 Hours
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white">Let's Build Something Remarkable</h3>
+            <p class="text-sm text-gray-400 leading-relaxed">
+              Submit your project requirements and get an instant 10-character Reference Number (e.g. <span class="font-mono text-emerald-300">2627CF5716</span>) to track live updates and replies right here.
+            </p>
+          </div>
+
+          <!-- Direct Email -->
+          <button onclick="copyText('saaabi1th@outlook.com', 'Email copied to clipboard!')" class="w-full flex items-center justify-between px-4 py-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-emerald-400/40 transition text-left">
+            <div>
+              <div class="text-[10px] font-mono uppercase text-gray-500">Direct Email</div>
+              <div class="text-sm font-mono text-emerald-300">saaabi1th@outlook.com</div>
+            </div>
+            <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-white/5 text-gray-300">Copy</span>
+          </button>
+
+          <!-- Social Links: Instagram & X Only -->
+          <div class="grid grid-cols-2 gap-3">
+            <a href="https://instagram.com/saabiith.h" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-pink-400/40 transition">
+              <svg class="w-4 h-4 text-pink-400 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+              <div class="min-w-0">
+                <div class="text-xs font-mono text-white truncate">Instagram</div>
+                <div class="text-[10px] font-mono text-gray-400 truncate">@saabiith.h</div>
+              </div>
+            </a>
+            <a href="https://x.com/saaabiith" target="_blank" rel="noopener noreferrer" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 hover:border-indigo-400/40 transition">
+              <svg class="w-4 h-4 text-white shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+              <div class="min-w-0">
+                <div class="text-xs font-mono text-white truncate">X / Twitter</div>
+                <div class="text-[10px] font-mono text-gray-400 truncate">@saaabiith</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Enquiry Form / Confirmation Ticket -->
+        <div class="lg:col-span-8">
+          <form id="enquiry-form" class="space-y-5">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="enq-name" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">Client Name *</label>
+                <input id="enq-name" type="text" required placeholder="Your full name" class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition" />
+              </div>
+              <div>
+                <label for="enq-email" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">Email Address *</label>
+                <input id="enq-email" type="email" required placeholder="you@example.com" class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label for="enq-phone" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">WhatsApp / Phone <span class="text-gray-600">(Opt)</span></label>
+                <input id="enq-phone" type="tel" placeholder="+91 98765 43210" class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition" />
+              </div>
+              <div>
+                <label for="enq-service" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">Service Type *</label>
+                <select id="enq-service" required class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400 transition">
+                  <option value="Portfolio Website">Portfolio Website</option>
+                  <option value="Business Website">Business Website</option>
+                  <option value="Web Application">Web Application</option>
+                  <option value="UI/UX Redesign">UI/UX Redesign</option>
+                  <option value="Custom Project">Custom Project</option>
+                </select>
+              </div>
+              <div>
+                <label for="enq-budget" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">Budget Range *</label>
+                <select id="enq-budget" required class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/10 text-white text-sm focus:outline-none focus:border-emerald-400 transition">
+                  <option value="₹5,000 – ₹15,000">₹5,000 – ₹15,000</option>
+                  <option value="₹15,000 – ₹35,000">₹15,000 – ₹35,000</option>
+                  <option value="₹35,000 – ₹75,000">₹35,000 – ₹75,000</option>
+                  <option value="₹75,000+">₹75,000+</option>
+                  <option value="Flexible / Need Quote">Flexible / Need Quote</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="enq-message" class="block text-xs font-mono uppercase tracking-wider text-gray-400 mb-2">Project Details *</label>
+              <textarea id="enq-message" rows="4" required placeholder="Tell me about your project goals, features, timeline, or reference sites..." class="w-full px-4 py-3.5 rounded-2xl bg-black/50 border border-white/10 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 transition resize-none"></textarea>
+            </div>
+
+            <button id="enq-submit-btn" type="submit" class="w-full py-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian font-display font-bold text-base shadow-xl shadow-indigo-500/20 hover:opacity-95 transition flex items-center justify-center gap-2">
+              <span id="enq-submit-text">Submit Enquiry &amp; Get Reference Number</span>
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+            </button>
+          </form>
+
+          <!-- Animated Confirmation Ticket -->
+          <div id="confirmation-ticket" class="hidden fade-scale-in rounded-3xl bg-gradient-to-br from-indigo-950/60 via-black/70 to-emerald-950/40 border border-emerald-400/35 p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-mono">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span>
+                Enquiry Submitted Live
+              </div>
+              <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 text-xs font-mono">
+                Guaranteed Reply Within 48 Hours
+              </span>
+            </div>
+
+            <div>
+              <p class="text-xs font-mono uppercase tracking-widest text-gray-400">Your Reference Number</p>
+              <div class="mt-2 flex flex-wrap items-center gap-3">
+                <span id="ticket-ref-id" class="font-mono font-bold text-3xl sm:text-4xl tracking-widest text-white">2627CF5716</span>
+                <button onclick="copyGeneratedRef()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-xs font-mono text-emerald-300 transition">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  Copy ID
+                </button>
+              </div>
+            </div>
+
+            <p class="text-sm text-gray-300 leading-relaxed">
+              Thank you, <strong id="ticket-client-name" class="text-white">Client</strong>! Your <span id="ticket-service" class="text-emerald-300">project</span> enquiry is now saved. Keep this Reference Number to view live status updates and official replies.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button onclick="trackGeneratedRef()" class="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-white text-obsidian font-display font-bold text-sm hover:bg-emerald-300 transition">
+                <span>Track Status Live</span>
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+              </button>
+              <button onclick="resetEnquiryForm()" class="px-5 py-3 rounded-2xl bg-white/5 border border-white/10 text-xs font-mono text-gray-300 hover:bg-white/10 transition">
+                New Enquiry
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: PUBLIC LIVE ENQUIRY TRACKER (NO SAMPLE/DEMO IDs) -->
+      <div id="panel-track" class="hidden space-y-8">
+        <div class="max-w-xl mx-auto">
+          <form id="track-form" class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <input id="track-input" type="text" required maxlength="14" placeholder="e.g. 2627CF5716" class="w-full pl-11 pr-4 py-4 rounded-2xl bg-black/50 border border-white/15 text-white placeholder-gray-500 font-mono text-sm uppercase tracking-wider focus:outline-none focus:border-emerald-400 transition" />
+              <svg class="w-5 h-5 text-gray-400 absolute left-4 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <button type="submit" class="px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian font-display font-bold text-sm shadow-lg shadow-indigo-500/20 hover:opacity-95 transition">
+              Track
+            </button>
+          </form>
+        </div>
+
+        <!-- Loading -->
+        <div id="track-loading" class="hidden py-10 text-center space-y-3">
+          <div class="w-8 h-8 border-2 border-emerald-400 border-t-transparent rounded-full animate-spin mx-auto"></div>
+          <p class="text-xs font-mono text-gray-400">Connecting to live tracker...</p>
+        </div>
+
+        <!-- Live Result Card -->
+        <div id="track-result-card" class="hidden fade-scale-in max-w-4xl mx-auto rounded-3xl bg-white/[0.03] border border-white/10 p-6 sm:p-8 space-y-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-white/10">
+            <div>
+              <div class="text-xs font-mono text-gray-400 uppercase tracking-wider">Reference Number</div>
+              <div id="res-ref-id" class="font-mono font-bold text-2xl sm:text-3xl tracking-widest text-white mt-1">—</div>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 font-mono text-[11px]">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 status-pulse"></span>
+                Live Sync
+              </span>
+              <span id="res-status-badge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-200 font-mono text-xs font-semibold">
+                <span id="res-status-text">Received</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- Metadata -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4">
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+              <div class="text-[11px] font-mono text-gray-500 uppercase">Client</div>
+              <div id="res-client-name" class="text-sm font-semibold text-white mt-1">—</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+              <div class="text-[11px] font-mono text-gray-500 uppercase">Service</div>
+              <div id="res-service" class="text-sm font-semibold text-emerald-300 mt-1">—</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+              <div class="text-[11px] font-mono text-gray-500 uppercase">Submitted</div>
+              <div id="res-date" class="text-sm font-semibold text-gray-200 mt-1">—</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+              <div class="text-[11px] font-mono text-gray-500 uppercase">Last Updated</div>
+              <div id="res-updated" class="text-sm font-semibold text-indigo-300 mt-1">—</div>
+            </div>
+          </div>
+
+          <!-- 5-Step Progress Stepper -->
+          <div class="space-y-4">
+            <div class="text-xs font-mono uppercase tracking-wider text-gray-400">Progress Timeline</div>
+            <div class="relative">
+              <div class="hidden md:block absolute top-4 left-6 right-6 h-1 bg-white/10 rounded-full overflow-hidden">
+                <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-400 transition-all duration-700" style="width: 0%;"></div>
+              </div>
+              <div id="progress-steps" class="grid grid-cols-1 md:grid-cols-5 gap-4 relative z-10"></div>
+            </div>
+          </div>
+
+          <!-- Live Official Replies -->
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs uppercase tracking-wider text-indigo-300 font-semibold">Official Replies from Muhammed Sabith</span>
+              <span class="text-[11px] font-mono text-emerald-300">48-Hour SLA</span>
+            </div>
+            <div id="res-replies-list" class="space-y-3">
+              <!-- Populated live from Firestore -->
+            </div>
+          </div>
+        </div>
+
+        <!-- Not Found State -->
+        <div id="track-not-found" class="hidden fade-scale-in max-w-xl mx-auto text-center p-8 rounded-3xl bg-rose-500/5 border border-rose-500/20 space-y-3">
+          <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          </div>
+          <h4 class="font-display font-bold text-xl text-white">Reference Number Not Found</h4>
+          <p class="text-sm text-gray-400">
+            No enquiry was found for <span id="not-found-id" class="font-mono text-rose-300"></span>. Please verify the 10-character Reference Number and try again.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========================================================================
+       6. MINIMALIST FOOTER (ZERO ADMIN LINKS OR LOCK ICONS)
+       ======================================================================== -->
+  <footer class="relative z-10 border-t border-white/10 pt-14 pb-10 px-4 sm:px-6 overflow-hidden">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pb-8">
+        <div class="text-center sm:text-left">
+          <div class="font-display font-bold text-xl text-white">saaavibes<span class="text-emerald-400">.</span></div>
+          <p class="text-xs font-mono text-gray-500 mt-1">Muhammed Sabith • Kerala, India</p>
+        </div>
+        <a href="#top" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-2xl glass-panel border border-white/10 text-xs font-mono text-gray-300 hover:text-white hover:border-emerald-400/40 transition">
+          <span>Back to Top</span>
+          <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+        </a>
+      </div>
+
+      <div class="select-none pointer-events-none text-center font-display font-bold text-[11vw] sm:text-[9vw] lg:text-[7rem] leading-none tracking-tighter text-white/[0.035] py-3">
+        MUHAMMED SABITH
+      </div>
+
+      <div class="pt-6 border-t border-white/5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-mono text-gray-500">
+        <span>© <span id="year"></span> Muhammed Sabith — saaavibes.online</span>
+        <span>All Rights Reserved.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       PROJECT CASE STUDY MODAL
+       ======================================================================== -->
+  <div id="project-modal" class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="fade-scale-in glass-panel w-full max-w-xl rounded-3xl p-6 sm:p-8 border border-white/15 shadow-2xl space-y-5 relative">
+      <button onclick="closeProjectModal()" aria-label="Close" class="absolute top-5 right-5 w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:bg-white/15 hover:text-white transition">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <span id="modal-tag" class="inline-block px-3 py-1 rounded-full bg-indigo-500/15 border border-indigo-400/30 text-indigo-300 font-mono text-[11px]">CASE STUDY</span>
+      <h3 id="modal-title" class="font-display font-bold text-2xl text-white pr-8">Project Title</h3>
+      <p id="modal-desc" class="text-sm text-gray-300 leading-relaxed"></p>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+          <div class="text-[11px] font-mono text-gray-500 uppercase">Challenge</div>
+          <p id="modal-challenge" class="text-xs text-gray-300 mt-1 leading-relaxed"></p>
+        </div>
+        <div class="p-4 rounded-2xl bg-black/40 border border-white/5">
+          <div class="text-[11px] font-mono text-emerald-400 uppercase">Result</div>
+          <p id="modal-result" class="text-xs text-gray-300 mt-1 leading-relaxed"></p>
+        </div>
+      </div>
+      <div id="modal-stack" class="flex flex-wrap gap-2 pt-1"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       100% SECRET ADMIN VAULT MODAL (UNLOCKED VIA #sabith-hq, 5-TAP LOGO, OR CTRL+SHIFT+A)
+       ======================================================================== -->
+  <div id="admin-vault-modal" class="fixed inset-0 z-[130] hidden items-center justify-center p-2 sm:p-5 bg-black/90 backdrop-blur-xl">
+    <div class="fade-scale-in glass-panel w-full max-w-6xl rounded-3xl border border-white/15 shadow-2xl relative h-[94vh] flex flex-col overflow-hidden">
+      <!-- Vault Top Bar -->
+      <div class="flex items-center justify-between px-5 sm:px-6 py-4 border-b border-white/10 bg-black/50 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-500/20 border border-indigo-400/30 flex items-center justify-center text-indigo-300">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-base sm:text-lg text-white">Sabith HQ — Admin Vault</h3>
+            <p class="text-[11px] font-mono text-gray-400">Real-Time Enquiry &amp; Reply Console</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <div id="vault-nav-tabs" class="hidden sm:flex items-center gap-1.5 mr-2">
+            <button id="vault-tab-enquiries" onclick="switchVaultTab('enquiries')" class="px-3.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/35 text-xs font-mono text-white transition">Enquiries</button>
+            <button id="vault-tab-security" onclick="switchVaultTab('security')" class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-400 hover:text-white transition">Vault Security</button>
+          </div>
+          <button id="vault-lock-btn" onclick="lockAdminVault()" class="hidden px-3 py-1.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-xs font-mono text-rose-300 hover:bg-rose-500/25 transition">
+            Lock
+          </button>
+          <button onclick="closeAdminVault()" aria-label="Close Vault" class="w-9 h-9 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-gray-300 hover:bg-white/15 hover:text-white transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Vault Login Screen -->
+      <div id="vault-login-view" class="flex-1 flex items-center justify-center p-6">
+        <div class="w-full max-w-sm text-center space-y-6">
+          <div class="w-16 h-16 rounded-2xl bg-indigo-500/15 border border-indigo-400/30 flex items-center justify-center text-indigo-300 mx-auto">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+          </div>
+          <div>
+            <h4 class="font-display font-bold text-2xl text-white">Restricted Access</h4>
+            <p class="text-xs font-mono text-gray-400 mt-1.5">Enter your Admin Passcode to unlock Sabith HQ.</p>
+          </div>
+          <form id="vault-login-form" class="space-y-4">
+            <input id="vault-pass-input" type="password" required autocomplete="current-password" placeholder="Enter Passcode" class="w-full px-4 py-3.5 rounded-2xl bg-black/60 border border-white/15 text-white text-center font-mono text-sm focus:outline-none focus:border-emerald-400 transition" />
+            <p id="vault-login-error" class="hidden text-xs font-mono text-rose-400">Invalid passcode. Access denied.</p>
+            <button id="vault-login-btn" type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian font-display font-bold text-sm hover:opacity-95 transition">
+              Unlock Vault
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Vault Dashboard Screen -->
+      <div id="vault-dashboard-view" class="hidden flex-1 flex-col overflow-hidden">
+        <!-- Mobile Sub-tabs -->
+        <div class="flex sm:hidden gap-2 px-5 pt-3">
+          <button onclick="switchVaultTab('enquiries')" class="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-200">Enquiries</button>
+          <button onclick="switchVaultTab('security')" class="flex-1 py-2 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-200">Vault Security</button>
+        </div>
+
+        <!-- VIEW A: ENQUIRIES WORKSPACE -->
+        <div id="vault-panel-enquiries" class="flex-1 flex flex-col overflow-hidden p-4 sm:p-6 gap-5">
+          <!-- KPI Summary Cards -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 shrink-0">
+            <div class="p-4 rounded-2xl bg-white/[0.03] border border-white/10">
+              <div class="text-[11px] font-mono text-gray-400 uppercase">Total Enquiries</div>
+              <div id="kpi-total" class="font-display font-bold text-2xl text-white mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-amber-500/5 border border-amber-500/20">
+              <div class="text-[11px] font-mono text-amber-300 uppercase">New / Pending</div>
+              <div id="kpi-pending" class="font-display font-bold text-2xl text-amber-300 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-indigo-500/5 border border-indigo-500/20">
+              <div class="text-[11px] font-mono text-indigo-300 uppercase">Replied / Active</div>
+              <div id="kpi-replied" class="font-display font-bold text-2xl text-indigo-300 mt-1">0</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-emerald-500/5 border border-emerald-500/20">
+              <div class="text-[11px] font-mono text-emerald-300 uppercase">Completed</div>
+              <div id="kpi-completed" class="font-display font-bold text-2xl text-emerald-300 mt-1">0</div>
+            </div>
+          </div>
+
+          <!-- Search & Filter Bar -->
+          <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3 shrink-0">
+            <input id="admin-search-input" type="text" placeholder="Search by Ref ID or Client Name..." class="w-full md:w-72 px-4 py-2.5 rounded-xl bg-black/50 border border-white/10 text-white placeholder-gray-500 font-mono text-xs focus:outline-none focus:border-emerald-400 transition" />
+            <div class="flex flex-wrap gap-1.5">
+              <button data-astatus="ALL" class="admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white text-obsidian font-semibold">All</button>
+              <button data-astatus="Received" class="admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white/5 text-gray-300 border border-white/10">Received</button>
+              <button data-astatus="Reviewing" class="admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white/5 text-gray-300 border border-white/10">Reviewing</button>
+              <button data-astatus="Replied" class="admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white/5 text-gray-300 border border-white/10">Replied</button>
+              <button data-astatus="In Progress" class="admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white/5 text-gray-300 border border-white/10">In Progress</button>
+              <button data-astatus="Completed" class="admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white/5 text-gray-300 border border-white/10">Completed</button>
+            </div>
+          </div>
+
+          <!-- Split Master-Detail Workspace -->
+          <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 min-h-0 overflow-hidden">
+            <!-- Left: Live Enquiries List -->
+            <div id="admin-enquiries-list" class="lg:col-span-5 overflow-y-auto space-y-2.5 pr-1">
+              <div class="p-6 text-center text-xs font-mono text-gray-500">Waiting for real enquiries...</div>
+            </div>
+
+            <!-- Right: Reply & Control Drawer -->
+            <div class="lg:col-span-7 overflow-y-auto pr-1">
+              <div id="admin-empty-workspace" class="h-full min-h-[260px] rounded-2xl bg-white/[0.02] border border-dashed border-white/10 flex flex-col items-center justify-center p-6 text-center text-gray-500">
+                <p class="font-mono text-xs">Select an enquiry to view details, update status, and send a live reply.</p>
+              </div>
+
+              <div id="admin-workspace" class="hidden rounded-2xl bg-white/[0.03] border border-white/10 p-5 space-y-5">
+                <!-- Header + Quick Actions -->
+                <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-white/10">
+                  <div>
+                    <div class="flex items-center gap-2">
+                      <span id="ws-ref" class="font-mono font-bold text-lg tracking-wider text-emerald-300">2627CF5716</span>
+                      <button onclick="copyActiveAdminRef()" class="px-2 py-0.5 rounded-lg bg-white/5 border border-white/10 text-[10px] font-mono text-gray-300 hover:bg-white/15">Copy</button>
+                    </div>
+                    <h4 id="ws-name" class="font-display font-bold text-xl text-white mt-0.5">—</h4>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <a id="ws-mailto" href="#" class="px-3 py-1.5 rounded-xl bg-indigo-500/15 border border-indigo-400/30 text-xs font-mono text-indigo-200 hover:bg-indigo-500/25 transition">Email Client</a>
+                    <button id="ws-delete-btn" onclick="promptDeleteEnquiry()" class="px-3 py-1.5 rounded-xl bg-rose-500/10 border border-rose-500/25 text-xs font-mono text-rose-300 hover:bg-rose-500/20 transition">Delete</button>
+                  </div>
+                </div>
+
+                <!-- Inline Delete Confirmation (No window.confirm) -->
+                <div id="ws-delete-confirm" class="hidden p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/30 flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-mono text-rose-200">Permanently delete this enquiry?</span>
+                  <div class="flex gap-2">
+                    <button onclick="cancelDeleteEnquiry()" class="px-3 py-1 rounded-lg bg-white/10 text-xs font-mono text-gray-200">Cancel</button>
+                    <button onclick="confirmDeleteEnquiry()" class="px-3 py-1 rounded-lg bg-rose-500 text-white text-xs font-mono font-semibold">Yes, Delete</button>
+                  </div>
+                </div>
+
+                <!-- Client Metadata -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs font-mono">
+                  <div class="p-3 rounded-xl bg-black/40 border border-white/5">
+                    <span class="text-gray-500 block">Email</span>
+                    <span id="ws-email" class="text-gray-200 break-all">—</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-black/40 border border-white/5">
+                    <span class="text-gray-500 block">WhatsApp / Phone</span>
+                    <span id="ws-phone" class="text-gray-200">—</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-black/40 border border-white/5">
+                    <span class="text-gray-500 block">Service</span>
+                    <span id="ws-service" class="text-emerald-300">—</span>
+                  </div>
+                  <div class="p-3 rounded-xl bg-black/40 border border-white/5">
+                    <span class="text-gray-500 block">Budget</span>
+                    <span id="ws-budget" class="text-indigo-300">—</span>
+                  </div>
+                </div>
+
+                <div class="p-3.5 rounded-xl bg-black/40 border border-white/5">
+                  <span class="text-[11px] font-mono text-gray-500 uppercase block mb-1">Project Requirements</span>
+                  <p id="ws-message" class="text-xs sm:text-sm text-gray-300 leading-relaxed whitespace-pre-wrap">—</p>
+                </div>
+
+                <!-- Reply & Status Form -->
+                <form id="ws-reply-form" class="space-y-3 pt-2 border-t border-white/10">
+                  <div>
+                    <label for="ws-status" class="block text-xs font-mono uppercase text-gray-400 mb-1.5">Status</label>
+                    <select id="ws-status" class="w-full px-4 py-2.5 rounded-xl bg-black/60 border border-white/15 text-white text-sm focus:outline-none focus:border-emerald-400">
+                      <option value="Received">Received</option>
+                      <option value="Reviewing">Reviewing</option>
+                      <option value="Replied">Replied</option>
+                      <option value="In Progress">In Progress</option>
+                      <option value="Completed">Completed</option>
+                    </select>
+                  </div>
+                  <div>
+                    <label for="ws-reply-input" class="block text-xs font-mono uppercase text-gray-400 mb-1.5">Official Reply (Appears Live on Client Tracker)</label>
+                    <textarea id="ws-reply-input" rows="3" placeholder="Type your reply or milestone update..." class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white placeholder-gray-500 text-sm focus:outline-none focus:border-emerald-400 resize-none"></textarea>
+                  </div>
+                  <button id="ws-send-btn" type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian font-display font-bold text-sm hover:opacity-95 transition">
+                    Send Reply &amp; Update Status
+                  </button>
+                </form>
+
+                <!-- Previous Replies History -->
+                <div class="space-y-2 pt-2 border-t border-white/10">
+                  <span class="text-[11px] font-mono uppercase text-gray-400">Sent Replies History</span>
+                  <div id="ws-replies-history" class="space-y-2"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- VIEW B: VAULT SECURITY SETTINGS -->
+        <div id="vault-panel-security" class="hidden flex-1 overflow-y-auto p-6">
+          <div class="max-w-md mx-auto rounded-2xl bg-white/[0.03] border border-white/10 p-6 space-y-5">
+            <div>
+              <h4 class="font-display font-bold text-xl text-white">Change Admin Passcode</h4>
+              <p class="text-xs font-mono text-gray-400 mt-1">Passcodes are hashed with SHA-256 before saving to Firestore.</p>
+            </div>
+            <form id="vault-change-pass-form" class="space-y-4">
+              <div>
+                <label class="block text-xs font-mono text-gray-400 mb-1.5">New Passcode (min 6 chars)</label>
+                <input id="new-pass-input" type="password" required minlength="6" placeholder="Enter new passcode" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div>
+                <label class="block text-xs font-mono text-gray-400 mb-1.5">Confirm New Passcode</label>
+                <input id="confirm-pass-input" type="password" required minlength="6" placeholder="Confirm new passcode" class="w-full px-4 py-3 rounded-xl bg-black/60 border border-white/15 text-white font-mono text-sm focus:outline-none focus:border-emerald-400" />
+              </div>
+              <button id="save-pass-btn" type="submit" class="w-full py-3 rounded-xl bg-emerald-400 text-obsidian font-display font-bold text-sm hover:opacity-95 transition">
+                Save New Passcode
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       FIREBASE v11 MODULAR ENGINE + UI LOGIC
+       ======================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore, doc, setDoc, getDoc, updateDoc, deleteDoc,
+      collection, onSnapshot, arrayUnion
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // =========================================================================
+    // 1. SELF-HOSTING FIREBASE CONFIG (FOR saaavibes.online)
+    // When hosting this index.html on your own domain, paste your 6-line
+    // Firebase Web App config below and enable Anonymous Auth + Firestore.
+    // =========================================================================
+    const HOSTING_FIREBASE_CONFIG = {
+      apiKey: "",
+      authDomain: "",
+      projectId: "",
+      storageBucket: "",
+      messagingSenderId: "",
+      appId: ""
+    };
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'saaavibes-online';
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
+      : HOSTING_FIREBASE_CONFIG;
+
+    let app = null;
+    let auth = null;
+    let db = null;
+    let currentUser = null;
+    let isFirebaseReady = false;
+
+    const STATUS_STEPS = ["Received", "Reviewing", "Replied", "In Progress", "Completed"];
+    const DEFAULT_PASSCODE = "Sabith@2627";
+
+    let lastGeneratedRef = "";
+    let activeTrackUnsub = null;
+    let adminListUnsub = null;
+    let adminEnquiries = [];
+    let selectedAdminRef = "";
+    let adminStatusFilter = "ALL";
+    let isAdminUnlocked = false;
+
+    // Initialize Firebase & Authenticate First (Rule 3)
+    async function initFirebase() {
+      try {
+        if (!firebaseConfig || !firebaseConfig.apiKey) {
+          updateCloudPill(false, "Configure Firebase to Host");
+          return;
+        }
+        app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          const cred = await signInWithCustomToken(auth, __initial_auth_token);
+          currentUser = cred.user;
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        isFirebaseReady = true;
+        updateCloudPill(true, "Live Cloud Sync");
+      } catch (err) {
+        console.error("Firebase init error:", err);
+        updateCloudPill(false, "Connection Error");
+      }
+    }
+
+    function updateCloudPill(ok, label) {
+      const pill = document.getElementById('cloud-status-pill');
+      if (!pill) return;
+      pill.innerHTML = ok
+        ? `<span class="w-2 h-2 rounded-full bg-emerald-400 status-pulse"></span><span>${label}</span>`
+        : `<span class="w-2 h-2 rounded-full bg-rose-400"></span><span>${label}</span>`;
+    }
+
+    // Firestore Strict Path Helpers (Rule 1)
+    function enquiriesColRef() {
+      return collection(db, 'artifacts', appId, 'public', 'data', 'enquiries');
+    }
+    function enquiryDocRef(refId) {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'enquiries', refId);
+    }
+    function adminConfigDocRef() {
+      return doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'admin_config');
+    }
+
+    // =========================================================================
+    // 2. REFERENCE NUMBER GENERATOR (EXACT FORMAT: 2627CF5716)
+    // 26 (2-digit year) + 2 random digits + 2 random hex letters (A-F) + 4 random digits
+    // =========================================================================
+    function generateReferenceNumber() {
+      const year2 = String(new Date().getFullYear()).slice(-2);
+      const d2 = String(Math.floor(10 + Math.random() * 90));
+      const hexChars = "ABCDEF";
+      const h2 = hexChars[Math.floor(Math.random() * 6)] + hexChars[Math.floor(Math.random() * 6)];
+      const d4 = String(Math.floor(1000 + Math.random() * 9000));
+      return `${year2}${d2}${h2}${d4}`;
+    }
+
+    // Web Crypto SHA-256 Helper for Passcode Verification
+    async function sha256Hex(text) {
+      const data = new TextEncoder().encode(text);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(hashBuffer)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    function formatDisplayTime(isoOrNum) {
+      if (!isoOrNum) return "—";
+      try {
+        return new Date(isoOrNum).toLocaleString('en-IN', {
+          day: '2-digit', month: 'short', year: 'numeric',
+          hour: '2-digit', minute: '2-digit', hour12: true
+        });
+      } catch (e) { return String(isoOrNum); }
+    }
+
+    // =========================================================================
+    // 3. CLIENT ENQUIRY SUBMISSION + NON-BLOCKING FORMSUBMIT EMAIL ALERT
+    // =========================================================================
+    const enquiryForm = document.getElementById('enquiry-form');
+    const enqSubmitBtn = document.getElementById('enq-submit-btn');
+    const enqSubmitText = document.getElementById('enq-submit-text');
+    const confirmationTicket = document.getElementById('confirmation-ticket');
+
+    enquiryForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isFirebaseReady || !currentUser) {
+        showToast("Connecting to cloud database... please try again in a moment.");
+        return;
+      }
+
+      enqSubmitBtn.disabled = true;
+      enqSubmitText.textContent = "Submitting Enquiry...";
+
+      const refId = generateReferenceNumber();
+      const name = document.getElementById('enq-name').value.trim();
+      const email = document.getElementById('enq-email').value.trim();
+      const phone = document.getElementById('enq-phone').value.trim();
+      const service = document.getElementById('enq-service').value;
+      const budget = document.getElementById('enq-budget').value;
+      const message = document.getElementById('enq-message').value.trim();
+      const nowIso = new Date().toISOString();
+
+      const payload = {
+        refId,
+        name,
+        email,
+        phone,
+        service,
+        budget,
+        message,
+        status: "Received",
+        replies: [],
+        createdAt: nowIso,
+        updatedAt: nowIso
+      };
+
+      try {
+        await setDoc(enquiryDocRef(refId), payload);
+
+        // Background non-blocking email notification to saaabi1th@outlook.com
+        fetch("https://formsubmit.co/ajax/saaabi1th@outlook.com", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", "Accept": "application/json" },
+          body: JSON.stringify({
+            _subject: `New Enquiry [${refId}] - saaavibes.online`,
+            _captcha: "false",
+            Reference_ID: refId,
+            Client_Name: name,
+            Email: email,
+            Phone: phone || "Not provided",
+            Service: service,
+            Budget: budget,
+            Message: message
+          })
+        }).catch(() => {});
+
+        lastGeneratedRef = refId;
+        document.getElementById('ticket-ref-id').textContent = refId;
+        document.getElementById('ticket-client-name').textContent = name.split(/\s+/)[0] || name;
+        document.getElementById('ticket-service').textContent = service;
+
+        enquiryForm.classList.add('hidden');
+        confirmationTicket.classList.remove('hidden');
+        showToast(`Enquiry submitted! Ref ID: ${refId}`);
+      } catch (err) {
+        console.error("Submit error:", err);
+        showToast("Could not save enquiry. Please try again.");
+      } finally {
+        enqSubmitBtn.disabled = false;
+        enqSubmitText.textContent = "Submit Enquiry & Get Reference Number";
+      }
+    });
+
+    window.copyGeneratedRef = () => {
+      if (lastGeneratedRef) copyText(lastGeneratedRef, `Copied ${lastGeneratedRef}`);
+    };
+
+    window.trackGeneratedRef = () => {
+      if (!lastGeneratedRef) return;
+      switchHubTab('track');
+      document.getElementById('track-input').value = lastGeneratedRef;
+      startLiveTracking(lastGeneratedRef);
+    };
+
+    window.resetEnquiryForm = () => {
+      enquiryForm.reset();
+      confirmationTicket.classList.add('hidden');
+      enquiryForm.classList.remove('hidden');
+    };
+
+    // =========================================================================
+    // 4. PUBLIC LIVE ENQUIRY TRACKER (REAL-TIME FIRESTORE onSnapshot)
+    // =========================================================================
+    const trackForm = document.getElementById('track-form');
+    const trackInput = document.getElementById('track-input');
+    const trackLoading = document.getElementById('track-loading');
+    const trackResultCard = document.getElementById('track-result-card');
+    const trackNotFound = document.getElementById('track-not-found');
+
+    trackForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const refId = trackInput.value.trim().toUpperCase();
+      if (refId) startLiveTracking(refId);
+    });
+
+    function startLiveTracking(refId) {
+      if (!isFirebaseReady || !currentUser) {
+        showToast("Cloud connection initializing... try again.");
+        return;
+      }
+
+      if (activeTrackUnsub) {
+        activeTrackUnsub();
+        activeTrackUnsub = null;
+      }
+
+      trackResultCard.classList.add('hidden');
+      trackNotFound.classList.add('hidden');
+      trackLoading.classList.remove('hidden');
+
+      activeTrackUnsub = onSnapshot(
+        enquiryDocRef(refId),
+        (snap) => {
+          trackLoading.classList.add('hidden');
+          if (!snap.exists()) {
+            trackResultCard.classList.add('hidden');
+            document.getElementById('not-found-id').textContent = refId;
+            trackNotFound.classList.remove('hidden');
+            return;
+          }
+          trackNotFound.classList.add('hidden');
+          renderLiveTrackerCard(snap.data());
+        },
+        (error) => {
+          console.error("Tracker snapshot error:", error);
+          trackLoading.classList.add('hidden');
+          showToast("Error fetching live status.");
+        }
+      );
+    }
+
+    function renderLiveTrackerCard(data) {
+      document.getElementById('res-ref-id').textContent = data.refId;
+      document.getElementById('res-client-name').textContent = (data.name || "Client").split(/\s+/)[0];
+      document.getElementById('res-service').textContent = data.service || "Project";
+      document.getElementById('res-date').textContent = formatDisplayTime(data.createdAt);
+      document.getElementById('res-updated').textContent = formatDisplayTime(data.updatedAt);
+      document.getElementById('res-status-text').textContent = data.status || "Received";
+
+      const currentIdx = Math.max(0, STATUS_STEPS.findIndex(s => s.toLowerCase() === (data.status || "Received").toLowerCase()));
+      document.getElementById('progress-bar-fill').style.width = `${(currentIdx / (STATUS_STEPS.length - 1)) * 100}%`;
+
+      const stepsContainer = document.getElementById('progress-steps');
+      stepsContainer.innerHTML = '';
+      STATUS_STEPS.forEach((step, idx) => {
+        const done = idx < currentIdx;
+        const curr = idx === currentIdx;
+        const dotClass = done
+          ? 'bg-emerald-400 text-obsidian border-emerald-400'
+          : curr
+            ? 'bg-indigo-500 text-white border-indigo-400 ring-4 ring-indigo-500/25'
+            : 'bg-surface text-gray-500 border-white/15';
+        const labelClass = curr ? 'text-white font-semibold' : done ? 'text-emerald-300' : 'text-gray-500';
+        const el = document.createElement('div');
+        el.className = 'flex md:flex-col items-center gap-3 md:gap-2.5 md:text-center';
+        el.innerHTML = `
+          <div class="w-8 h-8 rounded-full border-2 flex items-center justify-center font-mono text-xs font-bold shrink-0 transition-all ${dotClass}">
+            ${done ? '✓' : idx + 1}
+          </div>
+          <span class="text-xs font-mono ${labelClass}">${step}</span>
+        `;
+        stepsContainer.appendChild(el);
+      });
+
+      const repliesList = document.getElementById('res-replies-list');
+      const replies = Array.isArray(data.replies) ? data.replies : [];
+      repliesList.innerHTML = '';
+      if (replies.length === 0) {
+        repliesList.innerHTML = `
+          <div class="p-4 rounded-2xl bg-black/40 border border-white/5 text-sm text-gray-400">
+            Your enquiry has been received. Muhammed Sabith is reviewing your brief and will post an official reply here within 48 hours.
+          </div>`;
+      } else {
+        replies.slice().reverse().forEach(rep => {
+          const item = document.createElement('div');
+          item.className = 'p-4 rounded-2xl bg-gradient-to-r from-indigo-500/10 to-transparent border border-indigo-400/20 space-y-1.5';
+          item.innerHTML = `
+            <div class="flex items-center justify-between gap-2 text-[11px] font-mono">
+              <span class="text-emerald-300 font-semibold">Muhammed Sabith</span>
+              <span class="text-gray-400">${formatDisplayTime(rep.timestamp)}</span>
+            </div>
+            <p class="text-sm text-gray-200 leading-relaxed whitespace-pre-wrap"></p>
+          `;
+          item.querySelector('p').textContent = rep.text || "";
+          repliesList.appendChild(item);
+        });
+      }
+
+      trackResultCard.classList.remove('hidden');
+    }
+
+    // =========================================================================
+    // 5. 100% SECRET ADMIN VAULT TRIGGERS & AUTHENTICATION
+    // Triggers: #sabith-hq URL hash | 5-tap brand logo in 2.5s | Ctrl+Shift+A
+    // =========================================================================
+    const vaultModal = document.getElementById('admin-vault-modal');
+    const vaultLoginView = document.getElementById('vault-login-view');
+    const vaultDashboardView = document.getElementById('vault-dashboard-view');
+    const vaultLoginError = document.getElementById('vault-login-error');
+
+    function openAdminVault() {
+      vaultModal.classList.remove('hidden');
+      vaultModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (isAdminUnlocked) {
+        showVaultDashboard();
+      } else {
+        setTimeout(() => document.getElementById('vault-pass-input').focus(), 100);
+      }
+    }
+
+    window.closeAdminVault = () => {
+      vaultModal.classList.add('hidden');
+      vaultModal.classList.remove('flex');
+      document.body.style.overflow = '';
+      if (window.location.hash === '#sabith-hq') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    };
+
+    window.lockAdminVault = () => {
+      isAdminUnlocked = false;
+      selectedAdminRef = "";
+      if (adminListUnsub) { adminListUnsub(); adminListUnsub = null; }
+      document.getElementById('vault-pass-input').value = "";
+      vaultDashboardView.classList.add('hidden');
+      vaultDashboardView.classList.remove('flex');
+      vaultLoginView.classList.remove('hidden');
+      document.getElementById('vault-nav-tabs').classList.add('hidden');
+      document.getElementById('vault-lock-btn').classList.add('hidden');
+      showToast("Admin Vault locked.");
+    };
+
+    // Secret Trigger 1: URL Hash #sabith-hq
+    function checkSecretHash() {
+      if (window.location.hash.toLowerCase() === '#sabith-hq') {
+        openAdminVault();
+      }
+    }
+    window.addEventListener('hashchange', checkSecretHash);
+    window.addEventListener('load', checkSecretHash);
+
+    // Secret Trigger 2: 5-Tap Brand Logo within 2.5 seconds (Mobile friendly)
+    let logoTapCount = 0;
+    let logoTapTimer = null;
+    document.getElementById('brand-logo').addEventListener('click', (e) => {
+      logoTapCount++;
+      clearTimeout(logoTapTimer);
+      if (logoTapCount >= 5) {
+        e.preventDefault();
+        logoTapCount = 0;
+        openAdminVault();
+      } else {
+        logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2500);
+      }
+    });
+
+    // Secret Trigger 3: Ctrl + Shift + A
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        openAdminVault();
+      }
+      if (e.key === 'Escape' && !vaultModal.classList.contains('hidden')) {
+        window.closeAdminVault();
+      }
+    });
+
+    // Admin Passcode Verification (Web Crypto SHA-256)
+    document.getElementById('vault-login-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isFirebaseReady || !currentUser) {
+        showToast("Cloud database not connected yet.");
+        return;
+      }
+
+      const entered = document.getElementById('vault-pass-input').value;
+      const btn = document.getElementById('vault-login-btn');
+      vaultLoginError.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = "Verifying...";
+
+      try {
+        const enteredHash = await sha256Hex(entered);
+        let expectedHash = await sha256Hex(DEFAULT_PASSCODE);
+
+        const cfgSnap = await getDoc(adminConfigDocRef());
+        if (cfgSnap.exists() && cfgSnap.data().passcodeHash) {
+          expectedHash = cfgSnap.data().passcodeHash;
+        }
+
+        if (enteredHash === expectedHash) {
+          isAdminUnlocked = true;
+          showVaultDashboard();
+          subscribeAdminEnquiries();
+        } else {
+          vaultLoginError.classList.remove('hidden');
+        }
+      } catch (err) {
+        console.error("Admin auth error:", err);
+        showToast("Verification error.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Unlock Vault";
+      }
+    });
+
+    function showVaultDashboard() {
+      vaultLoginView.classList.add('hidden');
+      vaultDashboardView.classList.remove('hidden');
+      vaultDashboardView.classList.add('flex');
+      document.getElementById('vault-nav-tabs').classList.remove('hidden');
+      document.getElementById('vault-lock-btn').classList.remove('hidden');
+    }
+
+    window.switchVaultTab = (tab) => {
+      const pEnq = document.getElementById('vault-panel-enquiries');
+      const pSec = document.getElementById('vault-panel-security');
+      const bEnq = document.getElementById('vault-tab-enquiries');
+      const bSec = document.getElementById('vault-tab-security');
+      if (tab === 'security') {
+        pEnq.classList.add('hidden');
+        pSec.classList.remove('hidden');
+        bSec.className = 'px-3.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/35 text-xs font-mono text-white transition';
+        bEnq.className = 'px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-400 hover:text-white transition';
+      } else {
+        pSec.classList.add('hidden');
+        pEnq.classList.remove('hidden');
+        bEnq.className = 'px-3.5 py-1.5 rounded-xl bg-indigo-500/20 border border-indigo-400/35 text-xs font-mono text-white transition';
+        bSec.className = 'px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-xs font-mono text-gray-400 hover:text-white transition';
+      }
+    };
+
+    // Real-Time Admin Enquiries Listener (Rule 2: Simple collection query, sort/filter in JS)
+    function subscribeAdminEnquiries() {
+      if (!isFirebaseReady || !currentUser) return;
+      if (adminListUnsub) adminListUnsub();
+
+      adminListUnsub = onSnapshot(
+        enquiriesColRef(),
+        (snap) => {
+          const list = [];
+          snap.forEach(d => list.push(d.data()));
+          // Sort newest first in JS memory
+          list.sort((a, b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0));
+          adminEnquiries = list;
+          updateAdminKPIs();
+          renderAdminEnquiriesList();
+          if (selectedAdminRef) {
+            const updated = adminEnquiries.find(e => e.refId === selectedAdminRef);
+            if (updated) renderAdminWorkspace(updated);
+            else {
+              selectedAdminRef = "";
+              document.getElementById('admin-workspace').classList.add('hidden');
+              document.getElementById('admin-empty-workspace').classList.remove('hidden');
+            }
+          }
+        },
+        (error) => {
+          console.error("Admin snapshot error:", error);
+          showToast("Error syncing enquiries.");
+        }
+      );
+    }
+
+    function updateAdminKPIs() {
+      const total = adminEnquiries.length;
+      const pending = adminEnquiries.filter(e => e.status === 'Received' || e.status === 'Reviewing').length;
+      const replied = adminEnquiries.filter(e => e.status === 'Replied' || e.status === 'In Progress').length;
+      const completed = adminEnquiries.filter(e => e.status === 'Completed').length;
+
+      document.getElementById('kpi-total').textContent = total;
+      document.getElementById('kpi-pending').textContent = pending;
+      document.getElementById('kpi-replied').textContent = replied;
+      document.getElementById('kpi-completed').textContent = completed;
+    }
+
+    function renderAdminEnquiriesList() {
+      const container = document.getElementById('admin-enquiries-list');
+      const searchQ = (document.getElementById('admin-search-input').value || "").trim().toLowerCase();
+
+      const filtered = adminEnquiries.filter(item => {
+        const matchStatus = adminStatusFilter === "ALL" || item.status === adminStatusFilter;
+        const matchQuery = !searchQ ||
+          (item.refId || "").toLowerCase().includes(searchQ) ||
+          (item.name || "").toLowerCase().includes(searchQ);
+        return matchStatus && matchQuery;
+      });
+
+      container.innerHTML = '';
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="p-6 text-center text-xs font-mono text-gray-500">No enquiries match this filter.</div>`;
+        return;
+      }
+
+      filtered.forEach(item => {
+        const isSelected = item.refId === selectedAdminRef;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.onclick = () => {
+          selectedAdminRef = item.refId;
+          renderAdminEnquiriesList();
+          renderAdminWorkspace(item);
+        };
+        btn.className = `w-full text-left p-4 rounded-2xl border transition ${isSelected ? 'bg-indigo-500/15 border-emerald-400/50' : 'bg-white/[0.02] border-white/10 hover:bg-white/[0.05]'}`;
+        btn.innerHTML = `
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono font-bold text-xs tracking-wider text-emerald-300">${item.refId}</span>
+            <span class="px-2 py-0.5 rounded-full bg-white/10 text-[10px] font-mono text-indigo-200">${item.status || 'Received'}</span>
+          </div>
+          <div class="font-semibold text-sm text-white mt-1.5"></div>
+          <div class="text-[11px] font-mono text-gray-400 mt-0.5 truncate">${item.service || 'Project'} • ${formatDisplayTime(item.createdAt)}</div>
+        `;
+        btn.querySelector('.font-semibold').textContent = item.name || 'Client';
+        container.appendChild(btn);
+      });
+    }
+
+    function renderAdminWorkspace(item) {
+      document.getElementById('admin-empty-workspace').classList.add('hidden');
+      document.getElementById('admin-workspace').classList.remove('hidden');
+      document.getElementById('ws-delete-confirm').classList.add('hidden');
+
+      document.getElementById('ws-ref').textContent = item.refId;
+      document.getElementById('ws-name').textContent = item.name || 'Client';
+      document.getElementById('ws-email').textContent = item.email || '—';
+      document.getElementById('ws-phone').textContent = item.phone || 'Not provided';
+      document.getElementById('ws-service').textContent = item.service || '—';
+      document.getElementById('ws-budget').textContent = item.budget || '—';
+      document.getElementById('ws-message').textContent = item.message || '—';
+      document.getElementById('ws-status').value = item.status || 'Received';
+
+      const mailtoSubject = encodeURIComponent(`Re: Your Enquiry [${item.refId}] - saaavibes.online`);
+      const mailtoBody = encodeURIComponent(`Hi ${item.name || 'there'},\n\nRegarding your enquiry (${item.refId}):\n\n\n— Muhammed Sabith\nhttps://saaavibes.online`);
+      document.getElementById('ws-mailto').href = `mailto:${item.email || ''}?subject=${mailtoSubject}&body=${mailtoBody}`;
+
+      const histEl = document.getElementById('ws-replies-history');
+      const replies = Array.isArray(item.replies) ? item.replies : [];
+      histEl.innerHTML = '';
+      if (replies.length === 0) {
+        histEl.innerHTML = `<p class="text-xs font-mono text-gray-500">No replies sent yet.</p>`;
+      } else {
+        replies.slice().reverse().forEach(r => {
+          const div = document.createElement('div');
+          div.className = 'p-3 rounded-xl bg-black/40 border border-white/5 space-y-1';
+          div.innerHTML = `<div class="text-[10px] font-mono text-gray-500">${formatDisplayTime(r.timestamp)}</div><p class="text-xs text-gray-200 whitespace-pre-wrap"></p>`;
+          div.querySelector('p').textContent = r.text || "";
+          histEl.appendChild(div);
+        });
+      }
+    }
+
+    // Admin Send Reply & Update Status
+    document.getElementById('ws-reply-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!selectedAdminRef || !isFirebaseReady || !currentUser) return;
+
+      const status = document.getElementById('ws-status').value;
+      const replyText = document.getElementById('ws-reply-input').value.trim();
+      const btn = document.getElementById('ws-send-btn');
+      const nowIso = new Date().toISOString();
+
+      btn.disabled = true;
+      btn.textContent = "Updating...";
+
+      try {
+        const updateData = { status, updatedAt: nowIso };
+        if (replyText) {
+          updateData.replies = arrayUnion({ text: replyText, timestamp: nowIso });
+        }
+        await updateDoc(enquiryDocRef(selectedAdminRef), updateData);
+        document.getElementById('ws-reply-input').value = "";
+        showToast(`Updated ${selectedAdminRef} live!`);
+      } catch (err) {
+        console.error("Reply update error:", err);
+        showToast("Failed to update enquiry.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Send Reply & Update Status";
+      }
+    });
+
+    // Admin Delete Enquiry (Inline confirmation)
+    window.promptDeleteEnquiry = () => {
+      document.getElementById('ws-delete-confirm').classList.remove('hidden');
+    };
+    window.cancelDeleteEnquiry = () => {
+      document.getElementById('ws-delete-confirm').classList.add('hidden');
+    };
+    window.confirmDeleteEnquiry = async () => {
+      if (!selectedAdminRef || !isFirebaseReady || !currentUser) return;
+      try {
+        await deleteDoc(enquiryDocRef(selectedAdminRef));
+        showToast(`Deleted ${selectedAdminRef}`);
+        selectedAdminRef = "";
+      } catch (err) {
+        showToast("Could not delete enquiry.");
+      }
+    };
+
+    window.copyActiveAdminRef = () => {
+      if (selectedAdminRef) copyText(selectedAdminRef, `Copied ${selectedAdminRef}`);
+    };
+
+    // Admin Search & Filter Listeners
+    document.getElementById('admin-search-input').addEventListener('input', renderAdminEnquiriesList);
+    document.querySelectorAll('.admin-filter-pill').forEach(pill => {
+      pill.addEventListener('click', () => {
+        adminStatusFilter = pill.dataset.astatus;
+        document.querySelectorAll('.admin-filter-pill').forEach(p => {
+          p.className = 'admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white/5 text-gray-300 border border-white/10';
+        });
+        pill.className = 'admin-filter-pill px-3 py-1.5 rounded-xl text-[11px] font-mono bg-white text-obsidian font-semibold';
+        renderAdminEnquiriesList();
+      });
+    });
+
+    // Vault Security: Change Admin Passcode
+    document.getElementById('vault-change-pass-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!isFirebaseReady || !currentUser) return;
+      const p1 = document.getElementById('new-pass-input').value;
+      const p2 = document.getElementById('confirm-pass-input').value;
+      if (p1 !== p2) {
+        showToast("Passcodes do not match.");
+        return;
+      }
+      const btn = document.getElementById('save-pass-btn');
+      btn.disabled = true;
+      btn.textContent = "Saving...";
+      try {
+        const hash = await sha256Hex(p1);
+        await setDoc(adminConfigDocRef(), { passcodeHash: hash, updatedAt: new Date().toISOString() }, { merge: true });
+        document.getElementById('vault-change-pass-form').reset();
+        showToast("Admin passcode updated securely!");
+      } catch (err) {
+        showToast("Failed to save passcode.");
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Save New Passcode";
+      }
+    });
+
+    // Boot Firebase
+    initFirebase();
+  </script>
+
+  <!-- ========================================================================
+       UI INTERACTIONS, CANVAS, CLOCK, FILTERS & MODALS
+       ======================================================================== -->
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Live IST Clock
+    function updateISTClock() {
+      const el = document.getElementById('ist-clock');
+      if (!el) return;
+      try {
+        el.textContent = 'IST ' + new Date().toLocaleTimeString('en-IN', {
+          timeZone: 'Asia/Kolkata', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+        });
+      } catch (e) { el.textContent = 'IST LIVE'; }
+    }
+    updateISTClock();
+    setInterval(updateISTClock, 1000);
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+      mobileMenu.classList.toggle('flex');
+    });
+    document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden');
+      mobileMenu.classList.remove('flex');
+    }));
+
+    // Hub Tab Switching
+    function switchHubTab(tab) {
+      const btnNew = document.getElementById('tab-btn-new');
+      const btnTrack = document.getElementById('tab-btn-track');
+      const panelNew = document.getElementById('panel-new');
+      const panelTrack = document.getElementById('panel-track');
+      if (tab === 'track') {
+        panelNew.classList.add('hidden');
+        panelTrack.classList.remove('hidden');
+        btnTrack.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-display font-semibold bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian transition shadow-lg flex items-center justify-center gap-2';
+        btnNew.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-display font-semibold text-gray-300 hover:text-white transition';
+      } else {
+        panelTrack.classList.add('hidden');
+        panelNew.classList.remove('hidden');
+        btnNew.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-display font-semibold bg-gradient-to-r from-indigo-500 to-emerald-400 text-obsidian transition shadow-lg';
+        btnTrack.className = 'flex-1 sm:flex-none px-6 py-2.5 rounded-xl text-sm font-display font-semibold text-gray-300 hover:text-white transition flex items-center justify-center gap-2';
+      }
+    }
+
+    function openTrackerFromNav() {
+      switchHubTab('track');
+      document.getElementById('enquiry-hub').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => document.getElementById('track-input').focus(), 400);
+    }
+
+    // Lightweight 60fps Hero Canvas
+    const canvas = document.getElementById('hero-canvas');
+    const ctx = canvas.getContext('2d');
+    let dots = [];
+    function initCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      dots = [];
+      const count = Math.min(Math.floor((canvas.width * canvas.height) / 22000), 48);
+      for (let i = 0; i < count; i++) {
+        dots.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.6 + 0.7
+        });
+      }
+    }
+    function drawCanvas() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < dots.length; i++) {
+        const d = dots[i];
+        d.x += d.vx; d.y += d.vy;
+        if (d.x < 0 || d.x > canvas.width) d.vx *= -1;
+        if (d.y < 0 || d.y > canvas.height) d.vy *= -1;
+        ctx.beginPath();
+        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(129, 140, 248, 0.45)';
+        ctx.fill();
+        for (let j = i + 1; j < dots.length; j++) {
+          const d2 = dots[j];
+          const dist = Math.hypot(d.x - d2.x, d.y - d2.y);
+          if (dist < 110) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(16, 185, 129, ${0.12 * (1 - dist / 110)})`;
+            ctx.lineWidth = 0.7;
+            ctx.moveTo(d.x, d.y);
+            ctx.lineTo(d2.x, d2.y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawCanvas);
+    }
+    window.addEventListener('resize', initCanvas);
+    window.addEventListener('load', () => { initCanvas(); drawCanvas(); });
+
+    // Spotlight Hover (Desktop Only)
+    if (window.matchMedia('(pointer: fine)').matches) {
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mouse-x', `${e.clientX - r.left}px`);
+          card.style.setProperty('--mouse-y', `${e.clientY - r.top}px`);
+        });
+      });
+    }
+
+    // Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Tech Stack Filter
+    document.querySelectorAll('.stack-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.stack;
+        document.querySelectorAll('.stack-filter-btn').forEach(b => b.className = 'stack-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition');
+        btn.className = 'stack-filter-btn px-3.5 py-1.5 rounded-xl text-xs font-mono bg-white text-obsidian font-semibold transition';
+        document.querySelectorAll('.stack-item').forEach(item => item.classList.toggle('hidden', f !== 'all' && item.dataset.cat !== f));
+      });
+    });
+
+    // Project Filter
+    document.querySelectorAll('.proj-filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        document.querySelectorAll('.proj-filter-btn').forEach(b => b.className = 'proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono bg-white/5 text-gray-300 border border-white/10 hover:bg-white/10 transition');
+        btn.className = 'proj-filter-btn px-4 py-2 rounded-xl text-xs font-mono bg-white text-obsidian font-semibold transition';
+        document.querySelectorAll('.project-card').forEach(c => c.classList.toggle('hidden', f !== 'all' && c.dataset.category !== f));
+      });
+    });
+
+    // Case Study Modal
+    const projectsData = [
+      { tag: 'SAAS LANDING', title: 'PulseFlow — SaaS Marketing Site', desc: 'A high-conversion SaaS website built with kinetic typography, interactive pricing, and crisp mobile UX.', challenge: 'Needed sub-second load speed while keeping smooth scroll animations.', result: '99 Lighthouse Performance score and clean mobile conversion flow.', stack: ['React', 'Tailwind CSS', 'SEO'] },
+      { tag: 'WEB APPLICATION', title: 'TrackDesk — Client Portal & Tracker', desc: 'Real-time client enquiry management and live status tracking web app with instant Reference Numbers.', challenge: 'Delivering live status updates without page reloads or external tools.', result: 'Instant cloud-synced tracking with a secret admin reply workspace.', stack: ['JavaScript', 'Firebase', 'Tailwind CSS'] },
+      { tag: 'UI SYSTEM', title: 'Vortex Studio — Dark Luxury Portfolio', desc: 'Editorial dark-mode showcase built around modular Bento grids and fluid responsive typography.', challenge: 'Maintaining visual depth and legibility across small mobile screens.', result: 'Zero-lag 60fps interface with refined glassmorphic surfaces.', stack: ['HTML5', 'CSS3', 'UI/UX'] },
+      { tag: 'BUSINESS SITE', title: 'AeroGear — Direct-to-Consumer Storefront', desc: 'Fast product showcase featuring variant switchers, clean checkout UX, and structured SEO.', challenge: 'Simplifying mobile product browsing to reduce drop-offs.', result: 'Streamlined 2-tap mobile experience with 100 SEO score.', stack: ['React', 'SEO Schema', 'Tailwind CSS'] }
+    ];
+    const projModal = document.getElementById('project-modal');
+    function openProjectModal(idx) {
+      const p = projectsData[idx];
+      document.getElementById('modal-tag').textContent = p.tag;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-challenge').textContent = p.challenge;
+      document.getElementById('modal-result').textContent = p.result;
+      const st = document.getElementById('modal-stack');
+      st.innerHTML = '';
+      p.stack.forEach(s => {
+        const sp = document.createElement('span');
+        sp.className = 'px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 text-[11px] font-mono text-gray-300';
+        sp.textContent = s;
+        st.appendChild(sp);
+      });
+      projModal.classList.remove('hidden');
+      projModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeProjectModal() {
+      projModal.classList.add('hidden');
+      projModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+    projModal.addEventListener('click', (e) => { if (e.target === projModal) closeProjectModal(); });
+
+    // Clipboard Copy Helper (iFrame-safe)
+    function copyText(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(msg); }
+      catch (e) { showToast('Copy failed.'); }
+      document.body.removeChild(ta);
+    }
+
+    // Toast Helper
+    let toastTimer;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = msg;
+      t.classList.remove('hidden');
+      t.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { t.classList.add('hidden'); t.classList.remove('flex'); }, 3200);
+    }
+  </script>
+
+  <!-- ========================================================================
+       PREMIUM MOTION LAYER SCRIPT (separate so it never touches app logic)
+       ======================================================================== -->
+  <script>
+  (function () {
+    'use strict';
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var fine = window.matchMedia('(pointer: fine)').matches;
+    var $ = function (s, r) { return (r || document).querySelector(s); };
+    var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+
+    // 1. Scroll progress + navbar state
+    var bar = document.createElement('div');
+    bar.id = 'scroll-progress';
+    document.body.appendChild(bar);
+    var header = $('header');
+    var ticking = false;
+    function onScroll() {
+      var h = document.documentElement.scrollHeight - window.innerHeight;
+      var p = h > 0 ? window.scrollY / h : 0;
+      bar.style.transform = 'scaleX(' + Math.min(1, Math.max(0, p)) + ')';
+      if (header) header.classList.toggle('scrolled', window.scrollY > 24);
+      ticking = false;
+    }
+    window.addEventListener('scroll', function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+    }, { passive: true });
+    onScroll();
+
+    // 2. Nav link underline + active section tracking
+    var links = $$('header .hidden.lg\\:flex a[href^="#"]');
+    links.forEach(function (a) { a.classList.add('nav-link'); });
+    var secs = ['work', 'skills', 'about', 'enquiry-hub'].map(function (id) { return document.getElementById(id); }).filter(Boolean);
+    if ('IntersectionObserver' in window && secs.length) {
+      var navIO = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            links.forEach(function (a) { a.classList.toggle('nav-active', a.getAttribute('href') === '#' + en.target.id); });
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      secs.forEach(function (s) { navIO.observe(s); });
+    }
+
+    // 3. Staggered reveal delays (cleared after reveal so hovers stay snappy)
+    $$('.reveal').forEach(function (el) {
+      var sibs = Array.prototype.filter.call(el.parentElement.children, function (c) { return c.classList.contains('reveal'); });
+      var i = sibs.indexOf(el);
+      if (sibs.length > 1) el.style.setProperty('--d', Math.min(i * 0.09, 0.36) + 's');
+    });
+    if ('IntersectionObserver' in window) {
+      var clr = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) {
+            var t = en.target;
+            setTimeout(function () { t.style.setProperty('--d', '0s'); }, 1400);
+            clr.unobserve(t);
+          }
+        });
+      }, { threshold: 0.1 });
+      $$('.reveal').forEach(function (el) { clr.observe(el); });
+    }
+
+    // 4. Heading underline that draws in
+    $$('.reveal h2').forEach(function (h) {
+      var line = document.createElement('span');
+      line.className = 'heading-line';
+      line.setAttribute('aria-hidden', 'true');
+      h.appendChild(line);
+    });
+
+    // 5. Hero profile card: float, rotating border, typed code lines, caret
+    var heroCard = $('#top .lg\\:col-span-5 > .glass-panel');
+    if (heroCard) {
+      heroCard.classList.add('float-card', 'glow-border');
+      var codeBox = $('.font-mono.text-xs, .font-mono[class*="leading-relaxed"]', heroCard);
+      if (codeBox) {
+        var lines = Array.prototype.slice.call(codeBox.children);
+        lines.forEach(function (ln, i) {
+          ln.classList.add('code-line');
+          ln.style.animationDelay = (0.9 + i * 0.22) + 's';
+        });
+        var last = lines[lines.length - 1];
+        if (last) {
+          var caret = document.createElement('span');
+          caret.className = 'code-caret';
+          caret.setAttribute('aria-hidden', 'true');
+          last.appendChild(caret);
+        }
+      }
+    }
+    var hubPanel = $('#enquiry-hub > .glass-panel');
+    if (hubPanel) hubPanel.classList.add('glow-border');
+
+    // 6. Count-up numbers in hero stat tiles
+    function countUp(el) {
+      var node = el.firstChild;
+      if (!node || node.nodeType !== 3) return;
+      var target = parseInt(node.nodeValue, 10);
+      if (isNaN(target)) return;
+      if (reduce) return;
+      var start = null, dur = 1600;
+      node.nodeValue = '0';
+      function step(ts) {
+        if (!start) start = ts;
+        var p = Math.min(1, (ts - start) / dur);
+        var e = 1 - Math.pow(1 - p, 4);
+        node.nodeValue = String(Math.round(target * e));
+        if (p < 1) requestAnimationFrame(step); else node.nodeValue = String(target);
+      }
+      setTimeout(function () { requestAnimationFrame(step); }, 1000);
+    }
+    $$('#top .grid-cols-3 .font-display').forEach(countUp);
+
+    // 7. Button shine on primary CTAs
+    $$('a.bg-gradient-to-r, #top a.bg-white, #top a.bg-white *').forEach(function (el) {
+      if (el.tagName === 'A') el.classList.add('btn-shine');
+    });
+
+    // 8. Click ripple on buttons and CTAs
+    $$('button, a[class*="rounded-"]').forEach(function (b) {
+      b.addEventListener('pointerdown', function (e) {
+        if (reduce) return;
+        var cs = getComputedStyle(b);
+        if (cs.position === 'static') return;
+        var r = b.getBoundingClientRect();
+        var d = Math.max(r.width, r.height);
+        var dot = document.createElement('span');
+        dot.className = 'ripple-dot';
+        dot.style.width = dot.style.height = d + 'px';
+        dot.style.left = (e.clientX - r.left - d / 2) + 'px';
+        dot.style.top = (e.clientY - r.top - d / 2) + 'px';
+        if (cs.overflow === 'visible') return;
+        b.appendChild(dot);
+        setTimeout(function () { dot.remove(); }, 700);
+      });
+    });
+
+    // 9. Project mock visuals come alive
+    $$('.project-card').forEach(function (card, i) {
+      var mock = $('.h-48', card);
+      if (!mock) return;
+      var floaters = $$('.my-auto', mock);
+      floaters.forEach(function (f) { f.classList.add('mock-float'); f.style.animationDelay = (i * 0.35) + 's'; });
+      $$('.h-full.bg-gradient-to-r', mock).forEach(function (b) { b.classList.add('bar-loop'); });
+      $$('.bg-gradient-to-tr, .bg-emerald-400\\/80', mock).forEach(function (t) { t.classList.add('tile-pulse'); });
+    });
+
+    if (!fine || reduce) return;
+
+    // 10. Cursor glow
+    var glow = document.createElement('div');
+    glow.id = 'cursor-glow';
+    document.body.appendChild(glow);
+    var gx = window.innerWidth / 2, gy = window.innerHeight / 2, tx = gx, ty = gy;
+    window.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; glow.style.opacity = '1'; }, { passive: true });
+    document.addEventListener('mouseleave', function () { glow.style.opacity = '0'; });
+    (function loop() {
+      gx += (tx - gx) * 0.12; gy += (ty - gy) * 0.12;
+      glow.style.transform = 'translate3d(' + gx + 'px,' + gy + 'px,0)';
+      requestAnimationFrame(loop);
+    })();
+
+    // 11. Magnetic CTAs
+    $$('#top a[class*="rounded-2xl"], #top button[class*="rounded-2xl"], header a.bg-gradient-to-r, header button[onclick^="openTracker"]').forEach(function (el) {
+      el.classList.add('magnetic');
+      el.addEventListener('mousemove', function (e) {
+        var r = el.getBoundingClientRect();
+        var x = (e.clientX - (r.left + r.width / 2)) * 0.22;
+        var y = (e.clientY - (r.top + r.height / 2)) * 0.3;
+        el.style.translate = x + 'px ' + y + 'px';
+      });
+      el.addEventListener('mouseleave', function () { el.style.translate = '0px 0px'; });
+    });
+
+    // 12. 3D tilt on project cards
+    $$('.project-card').forEach(function (card) {
+      card.addEventListener('mouseenter', function () { card.classList.add('tilt-on'); });
+      card.addEventListener('mousemove', function (e) {
+        var r = card.getBoundingClientRect();
+        var px = (e.clientX - r.left) / r.width - 0.5;
+        var py = (e.clientY - r.top) / r.height - 0.5;
+        card.style.setProperty('--ry', (px * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--rx', (-py * 7).toFixed(2) + 'deg');
+        card.style.setProperty('--ty', '-6px');
+      });
+      card.addEventListener('mouseleave', function () {
+        card.style.setProperty('--rx', '0deg');
+        card.style.setProperty('--ry', '0deg');
+        card.style.setProperty('--ty', '0px');
+        setTimeout(function () { if (!card.matches(':hover')) card.classList.remove('tilt-on'); }, 400);
+      });
+    });
+  })();
+  </script>
+</body>
+</html>
